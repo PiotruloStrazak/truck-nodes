@@ -4,7 +4,7 @@ CFLAGS = -std=$(CCVERSION) -I$(INC_DIR) -Wall -Werror -Wextra
 
 SRC_DIR = src
 BUILD_DIR = bin
-INC_DIR = include
+INC_DIR = inc
 
 SRC = $(shell find src/ -type f -name '*.c')
 
