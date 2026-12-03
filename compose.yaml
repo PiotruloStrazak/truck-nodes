@@ -1,0 +1,11 @@
+services:
+  postgres:
+    env_file: ".env"
+    image: "${POSTGRES_IMAGE}"
+    container_name: "${POSTGRES_CONTAINER_NAME}"
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB}"
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASS}"
+    ports:
+      - "${POSTGRES_PORTS}"
