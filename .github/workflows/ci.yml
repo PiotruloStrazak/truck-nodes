@@ -1,0 +1,28 @@
+# .github/workflows/ci.yml
+
+name: Ci
+
+on:
+  pull_request:
+    types:
+      - opened
+
+jobs:
+  build:
+    name: Build
+
+    runs-on: ubuntu-latest
+    steps:
+        - uses: actions/checkout@v4
+        - uses: snickerbockers/submodules-init@v4
+        - name: build code
+          run: make build
+  
+  Test:
+    needs: [ build ]
+    name: Testing
+    runs-on: ubuntu-latest
+    steps:
+        - uses: actions/checkout@v4
+        - name: run tests
+          run: make test
