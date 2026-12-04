@@ -23,7 +23,7 @@ CC = gcc -c # so we just compile sources into objects, no linking
 DEPEND = gcc -MM -MG -MF
 LINK = gcc 
 CCVERSION = c99
-CFLAGS = -std=$(CCVERSION) $(CC_INCLUDES) $(PG_CFLAGS) -Wall -Werror -Wextra
+CFLAGS = -std=$(CCVERSION) $(CC_INCLUDES) -Wall -Werror -Wextra
 LFLAGS = -lncurses $(PG_LIBS)
 TESTFLAGS = -DTEST
 
@@ -110,7 +110,7 @@ build: | $(BUILD_PATHS)
 build: $(TARGET)
 
 $(TARGET): $(APP_OBJS)
-	$(LINK) $(LFLAGS) -o $@ $^
+	$(LINK) -o $@ $^ $(LFLAGS)
 
 test: $(BUILD_PATHS) $(RESULTS)
 	@echo "-----------------------"
