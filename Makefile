@@ -13,15 +13,18 @@ else
 	TARGET_EXTENSION = out
 endif
 
+PG_CFLAGS = $(shell pkg-config --cflags libpq)
+PG_LIBS   = $(shell pkg-config --libs libpq)
+
 CC = gcc -c # so we just compile sources into objects, no linking
 # -MM outputs source and its dependency list for source so all files in #include "<file>
 # -MG missing headers are treated as generated files to not throw file not found error
 # -MF specifies output file, to not print to sout
 DEPEND = gcc -MM -MG -MF
-LINK = gcc
+LINK = gcc 
 CCVERSION = c99
 CFLAGS = -std=$(CCVERSION) $(CC_INCLUDES) -Wall -Werror -Wextra
-LFLAGS = -lncurses
+LFLAGS = -lncurses $(PG_LIBS)
 TESTFLAGS = -DTEST
 
 SRC_DIR = src
@@ -42,7 +45,7 @@ LIB_OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJECT_DIR)/%.o,$(LIB_SRC))
 
 BUILD_PATHS = $(BUILD_DIR) $(DEPENDS_DIR) $(OBJECT_DIR) $(RESULT_DIR)
 
-CC_INCLUDES = -I$(INC_DIR) -I$(LIB_DIR)
+CC_INCLUDES = -I$(INC_DIR) -I$(LIB_DIR) $(PG_CFLAGS)
 
 # find sources recursively
 SRC = $(shell find $(SRC_DIR)/ -type f -name '*.c')
@@ -100,13 +103,14 @@ $(RESULT_DIR):
 .PHONY: clean
 .PHONY: test
 .PHONY: build
+.PHONY: run
 
 # | - order only prerequisites, to make sure those directories *JUST* exist before build
 build: | $(BUILD_PATHS)
 build: $(TARGET)
 
 $(TARGET): $(APP_OBJS)
-	$(LINK) $(LFLAGS) -o $@ $^
+	$(LINK) -o $@ $^ $(LFLAGS)
 
 test: $(BUILD_PATHS) $(RESULTS)
 	@echo "-----------------------"
@@ -129,6 +133,9 @@ clean:
 	$(CLEANUP) $(OBJECT_DIR)/*.o
 	$(CLEANUP) $(RESULT_DIR)/*.txt
 	$(CLEANUP) $(DEPENDS_DIR)/*.d
+
+run: $(TARGET)
+	./$(TARGET)
 
 # dont remove intermediate files if make is interupted
 .PRECIOUS: $(BUILD_DIR)/test%.$(TARGET_EXTENSION)
