@@ -1,7 +1,12 @@
-#include <stdio.h>
+#include <curses.h>
 
 int main()
 {
-    printf("hello world!\n");
+    initscr();
+    raw();
+    printw("hello world!\n");
+    refresh();
+    getch();
+    endwin();
     return 0;
 }

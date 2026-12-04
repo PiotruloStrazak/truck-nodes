@@ -21,6 +21,7 @@ DEPEND = gcc -MM -MG -MF
 LINK = gcc
 CCVERSION = c99
 CFLAGS = -std=$(CCVERSION) $(CC_INCLUDES) -Wall -Werror -Wextra
+LFLAGS = -lncurses
 TESTFLAGS = -DTEST
 
 SRC_DIR = src
@@ -105,7 +106,7 @@ build: | $(BUILD_PATHS)
 build: $(TARGET)
 
 $(TARGET): $(APP_OBJS)
-	$(LINK) -o $@ $^
+	$(LINK) $(LFLAGS) -o $@ $^
 
 test: $(BUILD_PATHS) $(RESULTS)
 	@echo "-----------------------"
