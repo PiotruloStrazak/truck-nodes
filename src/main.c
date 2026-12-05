@@ -1,12 +1,4 @@
-#include <curses.h>
+#include <stdlib.h>
+#include <time.h>
 
-int main()
-{
-    initscr();
-    raw();
-    printw("hello world!\n");
-    refresh();
-    getch();
-    endwin();
-    return 0;
-}
+int main() { return 0; }
