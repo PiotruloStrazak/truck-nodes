@@ -1,0 +1,8 @@
+BasedOnStyle: LLVM
+IndentWidth: 2
+---
+Language: C
+
+DerivePointerAlignment: false
+PointerAlignment: Left
+---
